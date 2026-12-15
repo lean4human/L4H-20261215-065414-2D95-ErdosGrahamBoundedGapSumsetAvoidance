@@ -20,7 +20,7 @@ lemma toggle_slots {P : ℕ → ℕ} {S : Multiset ℕ}
     refine ⟨0,fun v hv => ?_⟩
     have hv0 : v=0 := by simpa using hv
     subst v
-    exact ⟨Fin.elim0,by simp⟩
+    exact ⟨Fin.elim0, (Fin.sum_univ_zero (fun j => P (Fin.elim0 j))).symm⟩
   | cons δ S ih =>
     obtain ⟨n,hn⟩ := hocc δ (Multiset.mem_cons_self _ _)
     obtain ⟨base,hbase⟩ := ih (fun v hv => hocc v (Multiset.mem_cons_of_mem hv))

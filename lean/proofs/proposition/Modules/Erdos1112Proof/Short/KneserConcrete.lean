@@ -95,7 +95,7 @@ automatic from `0 ∈ B` alone without knowing the transform never removes
 theorem zero_mem_Bseq {A B : Set ℕ} (hB : 0 ∈ B) : ∀ n, 0 ∈ Bseq A B n := by
   intro n
   induction n with
-  | zero => simpa [Bseq] using hB
+  | zero => simpa only [Bseq_zero] using hB
   | succ n ih =>
     by_cases h : ∃ e, Unresolved (transformSequence eStep (A, B) n) e
     · simpa [Bseq, transformSequence, transformNext, h] using
