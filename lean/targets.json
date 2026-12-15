@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "51a0031faaadec0f51c69a0aca262d1dded1b31f77b74723a1a4221bfce97eaf",
-      "source": {
-        "revision": "b1c6aeef1f3c347349e0d23686ac325c21f28d14",
-        "path": "README.md",
-        "sha256": "759daf0cfcd371658a82359970274ada415ede14cb2bd903efe3b8536b46db0d",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Printed page 18 of the 1980 monograph, second paragraph, final sentence following the two-summand result.",
-        "prior_credit": "Erdős and Graham asked about three or more summands. Bloom’s index credits Bollobás, Hegyvári and Jin with the three-summand counterexample. Land’s 2026 manuscript gives a counterexample for every number of summands at least three."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $k\\ge 3$, does every sequence $B$ satisfying the hypotheses admit an infinite sequence $A$ of positive integers such that\n$$2\\le a_{i+1}-a_i\\le 3\\quad(i\\ge 1),\\qquad kA\\cap B=\\varnothing?$$\nHere $kA=\\{a_{j_1}+\\cdots+a_{j_k}:j_1,\\ldots,j_k\\ge 1\\}$, and indices may repeat.",
@@ -36,7 +23,44 @@
           "title": "Erdős–Graham 关于间距为二或三的数列的和集避让问题",
           "value": "在二重和集可避开的同一组间距和增长条件下，刻画增加项数带来的障碍。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "包含 k=3、b₁=5、逐项恰好倍增、间距恰为 2 或 3，以及同一个下标在多个求和位置重复出现。",
+        "correspondence": {
+          "conclusion": "给定 k 和合格的 B，肯定命题要求存在一个 A，使恰好 k 项的和集与 B 值域无交集。",
+          "correspondence": "将正文下标 i 映到 Lean 的 i−1。起点正性和逐项下界传递到全部下标。加法不等式与正文的差值不等式等价。",
+          "definitions": "原文以数列列出 A 和 B。双语稿取其值域，Lean 以零基函数表示数列并用 Fin k 索引求和位置。",
+          "hypotheses": "任意整数 k 至少为三。B 无穷，首项至少五且逐项至少倍增。A 无穷，各项为正，相邻差为二或三。",
+          "reviewer": "site-review-aQoCn08ztnI24366hNux5gHupV6v3GtpFjgIrVT90Tg",
+          "scope": "冻结问题保留原文的间距二至三和固定倍增，覆盖每个 k≥3。Bloom 索引另量化间距参数和可选增长率。",
+          "source_statement": "1979 年期刊版印刷第 334 页与 1980 年专著印刷第 18 页的第二段末句相同。such behavior 承接前一句的数列条件与避让结论，末句改变求和项数。"
+        },
+        "dependencies": "Target.lean 导入 Mathlib 以提供自然数、有限和与集合运算。Land 的文章和 Lean 声明为后续解答来源。",
+        "domains": "k≥3 的整数恰由满足下界的自然数表示。A 和 B 是正整数数列，零基域 ℕ 提供无穷索引。",
+        "evidence": {
+          "audit_sha256": "67806a6643405ac675f1d33b3494c9682f0a546d2e63445044ae0fb7ebeb04fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1740beb5a64430f07e07bce66e53d1bcf2833eec90f2d1ff7ee687c3f233f49e"
+        },
+        "nonvacuity": "b_i=5·2^(i−1) 确实满足 B 的所有假设。a_i=1+2(i−1) 满足 A 的正性与间距约束，尚需独立验证避让。",
+        "preparer": "site-publication-b1c6aeef1f3c347349e0d23686ac325c21f28d14",
+        "reviewer": "site-review-aQoCn08ztnI24366hNux5gHupV6v3GtpFjgIrVT90Tg",
+        "source_sha256": "759daf0cfcd371658a82359970274ada415ede14cb2bd903efe3b8536b46db0d",
+        "target_digest": "51a0031faaadec0f51c69a0aca262d1dded1b31f77b74723a1a4221bfce97eaf"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Printed page 18 of the 1980 monograph, second paragraph, final sentence following the two-summand result.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham asked about three or more summands. Bloom’s index credits Bollobás, Hegyvári and Jin with the three-summand counterexample. Land’s 2026 manuscript gives a counterexample for every number of summands at least three.",
+        "revision": "b1c6aeef1f3c347349e0d23686ac325c21f28d14",
+        "sha256": "759daf0cfcd371658a82359970274ada415ede14cb2bd903efe3b8536b46db0d"
+      },
+      "state": "ready",
+      "target_digest": "51a0031faaadec0f51c69a0aca262d1dded1b31f77b74723a1a4221bfce97eaf"
     }
   }
 }
