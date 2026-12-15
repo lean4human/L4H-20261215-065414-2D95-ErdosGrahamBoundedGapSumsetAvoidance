@@ -32,7 +32,8 @@ private theorem bounded_gap_counterexample (k : ℕ) (hk : 3 ≤ k) :
   have hb_step (i : ℕ) : 5 * b i ≤ b (i + 1) := hb.2.2 i
   have hB_start : 5 ≤ B 0 := by
     change 5 ≤ b 1
-    have h := hb_step 0
+    have h : 5 * b 0 ≤ b 1 := by
+      simpa only [Nat.zero_add] using hb_step 0
     omega
   have hB_mono : StrictMono B :=
     fun _ _ hij => hb.2.1 (Nat.add_lt_add_right hij 1)
@@ -48,7 +49,9 @@ private theorem bounded_gap_counterexample (k : ℕ) (hk : 3 ≤ k) :
       induction i with
       | zero => exact ha0
       | succ i ih =>
-        have h := ha_mono (Nat.lt_succ_self i)
+        have h : a i < a (i + 1) := by
+          simpa only [Nat.succ_eq_add_one] using ha_mono (Nat.lt_succ_self i)
+        change i + 1 < a (i + 1)
         omega
     -- Shift A past the discarded value b 0 so its collision lies in B.
     let aTail : ℕ → ℕ := fun i => a (i + b 0)
