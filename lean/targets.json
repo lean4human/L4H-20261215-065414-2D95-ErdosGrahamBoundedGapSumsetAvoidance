@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-065414-2D95-ErdosGrahamBoundedGapSumsetAvoidance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "51a0031faaadec0f51c69a0aca262d1dded1b31f77b74723a1a4221bfce97eaf",
+      "source": {
+        "revision": "7c61de7cff86a67a91d545d4c127a96d6154cf32",
+        "path": "README.md",
+        "sha256": "fef84edbef0add9a0444a43f4dedbc6ad6c1f7feb220049d278c1e32f861f187",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Printed page 18 of the 1980 monograph, second paragraph, final sentence following the two-summand result.",
+        "prior_credit": "Erdős and Graham asked about three or more summands. Bloom’s index credits Bollobás, Hegyvári and Jin with the three-summand counterexample. Land’s 2026 manuscript gives a counterexample for every number of summands at least three."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 3$, does every sequence $B$ satisfying the hypotheses admit an infinite sequence $A$ of positive integers such that\n$$2\\le a_{i+1}-a_i\\le 3\\quad(i\\ge 1),\\qquad kA\\cap B=\\varnothing?$$\nHere $kA=\\{a_{j_1}+\\cdots+a_{j_k}:j_1,\\ldots,j_k\\ge 1\\}$, and indices may repeat.",
+          "title": "Erdős–Graham’s sumset avoidance question for gaps two and three",
+          "value": "This isolates the higher-sumset obstruction under the same gap and growth hypotheses that permit two-summand avoidance."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 3$，每个满足假设的数列 $B$ 是否都存在一个无限正整数数列 $A$，使得\n$$2\\le a_{i+1}-a_i\\le 3\\quad(i\\ge 1),\\qquad kA\\cap B=\\varnothing?$$\n这里 $kA=\\{a_{j_1}+\\cdots+a_{j_k}:j_1,\\ldots,j_k\\ge 1\\}$，下标允许重复。",
+          "title": "Erdős–Graham 关于间距为二或三的数列的和集避让问题",
+          "value": "在二重和集可避开的同一组间距和增长条件下，刻画增加项数带来的障碍。"
+        }
+      }
+    }
+  }
 }
