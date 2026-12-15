@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k=3 是第一种情形。公式同时涵盖任意更大的自然数 k，例如四项和五项。",
+      "clause": "quantifier-order",
+      "conclusion": "wishpool_target_prop 固定肯定陈述。每个 k 的反例均可否证该全称命题。",
+      "definitions": "Lean 用 ℕ 上的阈值编码原问中至少为三的整数项数，用全域函数编码无穷数列。",
+      "dependencies": "这里依赖目标第 8 至 13 行展开后的量词顺序，以及两版原问前一句的全称表述。",
+      "hypotheses": "k 的下界和 B 的两项假设都位于 A 的存在量词之前，由蕴涵引入。",
+      "nonvacuity": "k=3 且 b_i=5·2^(i−1) 可实例化两个外层量词，避让条件仍需满足。",
+      "quantifiers": "先任取 k≥3，再任取满足条件的 B，最后才存在 A，因此 A 可依赖 k 和 B。",
+      "scope_and_credit": "Erdős 与 Graham 的三项或更多项问句沿用前句的参数。Bloom 的一般比率问题另有量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首项可以恰为五，相邻各项可以恰好相差一倍。题面和 Lean 均保留等号。",
+      "clause": "doubling-sequence",
+      "conclusion": "首项为正且每步至少倍增推出后续各项为正且严格递增，无穷索引因而对应无穷值域。",
+      "definitions": "正文第 i 项 b_i 与 Lean 的 b (i−1) 对应。取值域时同一函数由 Set.range 转成集合。",
+      "dependencies": "正性与严格递增由自然数归纳和 b i≥5 推出，无需在同一命题再设置 StrictMono 前提。",
+      "hypotheses": "5 ≤ b 0 直接对应 b₁≥5。2 * b i ≤ b (i+1) 直接对应每一步的下界。",
+      "nonvacuity": "Lean 的 b i = 5·2^i 在每个下标都满足倍增等号，且第零项为五。",
+      "quantifiers": "先任取函数 b，再对其每一个自然数下标检查倍增条件，包括从第零项到第一项。",
+      "scope_and_credit": "首项与倍增约束在两版第二段的避让陈述中出现，并由 such behavior 继承。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相邻差可分别取二和三，可在同一数列逐项变化。首项可以是任意正整数。",
+      "clause": "positive-sequence-with-gaps",
+      "conclusion": "两条加法不等式合在一起恰等价于正文的二至三间距，且使 A 严格递增。",
+      "definitions": "a : ℕ → ℕ 是零基数列。a i+2≤a(i+1) 先保证可以按普通差值理解间距。",
+      "dependencies": "自然数加法保序给出两种间距写法的等价性。原文整数 A 若有非正开头，取尾部即可。",
+      "hypotheses": "A 的首项严格为正，每步至少加二，并且至多加三，故后面的项也全部为正。",
+      "nonvacuity": "a i=1+2i 和 a i=1+3i 分别达到间距的两个端点，并满足首项正性。",
+      "quantifiers": "给定合格的 k 和 B 后存在 A，A 的间距上下界对所有相邻下标同时成立。",
+      "scope_and_credit": "此处保留 Erdős 与 Graham 同段中的两个端点。Land 的 HasGapsIn 在参数二和三时逐项相同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可以选所有位置为同一索引，包括第零个 Lean 索引，因此 k 倍首项也在和集中。",
+      "clause": "repeated-summands",
+      "conclusion": "存在这些索引并使 n 等于有限和，恰等价于 n 属于正文所定义的 kA。",
+      "definitions": "Fin k 枚举恰好 k 个位置。有限和把每个位置 j 映为 a (indices j) 后相加。",
+      "dependencies": "依赖 Mathlib 的 Fin 与有限求和记号，也可与 Land 的 kFoldSumset 定义逐字比对核心表达式。",
+      "hypotheses": "唯一约束是所选索引属于自然数域，正文一基索引和 Lean 零基索引相差一。",
+      "nonvacuity": "取常值零的索引函数即可产生和集成员 k·a 0，故定义确实允许重复项。",
+      "quantifiers": "对任意候选值 n，存在一个函数为 k 个求和位置各选一个索引，函数可重复取同一索引。",
+      "scope_and_credit": "两版先用允许同一元素重复的 A+A 集合式。Land 第 1 页明确将这一约定延伸到 k 项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B 的首项也必须被避开，包括恰为五的情形。重复元素产生的和同样受不交条件约束。",
+      "clause": "disjointness",
+      "conclusion": "集合不交正对应 kA∩B 为空。Land 的 Nonempty 交集结论给出相反方向。",
+      "definitions": "Set.range b 收集所有 b i，Disjoint 表示与 erdosGrahamFoldSumset k a 无共同成员。",
+      "dependencies": "在固定比率二下取 Land 反例 B 的达标尾部，并将 A 截至其所有 k 项和大于删掉的 B 前缀。",
+      "hypotheses": "该断言与 A 首项正性、全下标间距共同构成存在量词的结论，B 仍须满足原文条件。",
+      "nonvacuity": "取 a i=1+2i、b i=5·2^i 和 k=3，5=1+1+3 同时属于两集合。",
+      "quantifiers": "对给定的 A、B 和 k，禁止一切同时由 k 项相加得到且出现于 B 值域的自然数。",
+      "scope_and_credit": "Land 的定理给每个 k≥3 一个对所有合格 A 都相交的 B。1980 年原问的登记仍属开放问题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1740beb5a64430f07e07bce66e53d1bcf2833eec90f2d1ff7ee687c3f233f49e",
+  "repository": "lean4human/L4H-20261215-065414-2D95-ErdosGrahamBoundedGapSumsetAvoidance",
+  "reviewer_operation": "site-review-aQoCn08ztnI24366hNux5gHupV6v3GtpFjgIrVT90Tg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "两版页图均先量化每个首项至少为五且逐项倍增的 B，并说明可取相邻差介于二和三的 A 避开二重和集，再问同样行为能否用于三项或更多项。正文和 Lean 保留全称的 k 与 B、存在的 A、全部间距条件、允许重复的恰 k 项和，以及与 B 不交的结论。紧邻上下文讨论整数数列。若允许 A 起始为非正整数，截去有限项即可取得正整数 A，间距与避让均保留。",
+  "source_digest": "759daf0cfcd371658a82359970274ada415ede14cb2bd903efe3b8536b46db0d",
+  "target_id": "proposition"
+}

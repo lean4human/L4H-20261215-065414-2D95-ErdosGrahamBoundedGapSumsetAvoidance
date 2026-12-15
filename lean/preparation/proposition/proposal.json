@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 3$, does every sequence $B$ satisfying the hypotheses admit an infinite sequence $A$ of positive integers such that",
+      "id": "quantifier-order",
+      "lean_fragment": "∀ k : ℕ, 3 ≤ k →\n    ∀ b : ℕ → ℕ, 5 ≤ b 0 → (∀ i : ℕ, 2 * b i ≤ b (i + 1)) →\n      ∃ a : ℕ → ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B=(b_i)_{i\\ge 1}$ 是无限正整数数列，满足 $b_1\\ge 5$，且对所有 $i\\ge 1$ 都有 $b_{i+1}\\ge 2b_i$。",
+      "id": "doubling-sequence",
+      "lean_fragment": "∀ b : ℕ → ℕ, 5 ≤ b 0 → (∀ i : ℕ, 2 * b i ≤ b (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admit an infinite sequence $A$ of positive integers such that\n$$2\\le a_{i+1}-a_i\\le 3\\quad(i\\ge 1)",
+      "id": "positive-sequence-with-gaps",
+      "lean_fragment": "∃ a : ℕ → ℕ, 0 < a 0 ∧\n        (∀ i : ℕ, a i + 2 ≤ a (i + 1) ∧ a (i + 1) ≤ a i + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "这里 $kA=\\{a_{j_1}+\\cdots+a_{j_k}:j_1,\\ldots,j_k\\ge 1\\}$，下标允许重复。",
+      "id": "repeated-summands",
+      "lean_fragment": "def erdosGrahamFoldSumset (k : ℕ) (a : ℕ → ℕ) : Set ℕ :=\n  {n | ∃ indices : Fin k → ℕ, n = ∑ j, a (indices j)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "kA\\cap B=\\varnothing?",
+      "id": "disjointness",
+      "lean_fragment": "Disjoint (erdosGrahamFoldSumset k a) (Set.range b)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b1c6aeef1f3c347349e0d23686ac325c21f28d14",
+  "reading": {
+    "en": {
+      "contribution": "The frozen bilingual statement and Lean definition express the fixed-gap, fixed-doubling question as a single proposition whose negation is witnessed by a nonavoidable sequence.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question. Bloom credits Bollobás, Hegyvári, and Jin with a three-summand counterexample. Johan Land gives counterexamples for every summand count in the question and acknowledges Stijn Cambie’s contributions to simplifying the proof.",
+      "motivation": "The two-summand avoidance observation raises the question of whether the same gap and doubling conditions can support avoidance with three or more summands.",
+      "statement": "For each integer $k\\ge 3$, does every sequence $B$ satisfying the hypotheses admit an infinite sequence $A$ of positive integers such that\n$$2\\le a_{i+1}-a_i\\le 3\\quad(i\\ge 1),\\qquad kA\\cap B=\\varnothing?$$\nHere $kA=\\{a_{j_1}+\\cdots+a_{j_k}:j_1,\\ldots,j_k\\ge 1\\}$, and indices may repeat.",
+      "title": "Erdős–Graham’s sumset avoidance question for gaps two and three"
+    },
+    "zh": {
+      "contribution": "冻结双语稿和 Lean 定义把间距为二或三、增长率至少为二的原问写成一个可证明或否证的命题。",
+      "credit": "Paul Erdős 和 Ronald L. Graham 提出原问。Bloom 将三项反例归功于 Bollobás、Hegyvári 和 Jin。Johan Land 给出了覆盖原问每个项数的反例，并在稿中感谢 Stijn Cambie 对简化证明的贡献。",
+      "motivation": "二重和集在给定间距和倍增条件下可避开指定数列，由此产生三项或更多项的和是否也能避开的原问。",
+      "statement": "对每个整数 $k\\ge 3$，每个满足假设的数列 $B$ 是否都存在一个无限正整数数列 $A$，使得\n$$2\\le a_{i+1}-a_i\\le 3\\quad(i\\ge 1),\\qquad kA\\cap B=\\varnothing?$$\n这里 $kA=\\{a_{j_1}+\\cdots+a_{j_k}:j_1,\\ldots,j_k\\ge 1\\}$，下标允许重复。",
+      "title": "Erdős–Graham 关于间距为二或三的数列的和集避让问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-065414-2D95-ErdosGrahamBoundedGapSumsetAvoidance",
+  "review_scope": {
+    "boundary_cases": "包含 k=3、b₁=5、逐项恰好倍增、间距恰为 2 或 3，以及同一个下标在多个求和位置重复出现。",
+    "correspondence": {
+      "conclusion": "给定 k 和合格的 B，肯定命题要求存在一个 A，使恰好 k 项的和集与 B 值域无交集。",
+      "correspondence": "将正文下标 i 映到 Lean 的 i−1。起点正性和逐项下界传递到全部下标。加法不等式与正文的差值不等式等价。",
+      "definitions": "原文以数列列出 A 和 B。双语稿取其值域，Lean 以零基函数表示数列并用 Fin k 索引求和位置。",
+      "hypotheses": "任意整数 k 至少为三。B 无穷，首项至少五且逐项至少倍增。A 无穷，各项为正，相邻差为二或三。",
+      "reviewer": "site-review-aQoCn08ztnI24366hNux5gHupV6v3GtpFjgIrVT90Tg",
+      "scope": "冻结问题保留原文的间距二至三和固定倍增，覆盖每个 k≥3。Bloom 索引另量化间距参数和可选增长率。",
+      "source_statement": "1979 年期刊版印刷第 334 页与 1980 年专著印刷第 18 页的第二段末句相同。such behavior 承接前一句的数列条件与避让结论，末句改变求和项数。"
+    },
+    "dependencies": "Target.lean 导入 Mathlib 以提供自然数、有限和与集合运算。Land 的文章和 Lean 声明为后续解答来源。",
+    "domains": "k≥3 的整数恰由满足下界的自然数表示。A 和 B 是正整数数列，零基域 ℕ 提供无穷索引。",
+    "nonvacuity": "b_i=5·2^(i−1) 确实满足 B 的所有假设。a_i=1+2(i−1) 满足 A 的正性与间距约束，尚需独立验证避让。",
+    "preparer": "site-publication-b1c6aeef1f3c347349e0d23686ac325c21f28d14",
+    "reviewer": "site-review-aQoCn08ztnI24366hNux5gHupV6v3GtpFjgIrVT90Tg",
+    "source_sha256": "759daf0cfcd371658a82359970274ada415ede14cb2bd903efe3b8536b46db0d",
+    "target_digest": "51a0031faaadec0f51c69a0aca262d1dded1b31f77b74723a1a4221bfce97eaf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Printed page 18 of the 1980 monograph, second paragraph, final sentence following the two-summand result.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham asked about three or more summands. Bloom’s index credits Bollobás, Hegyvári and Jin with the three-summand counterexample. Land’s 2026 manuscript gives a counterexample for every number of summands at least three.",
+    "revision": "b1c6aeef1f3c347349e0d23686ac325c21f28d14",
+    "sha256": "759daf0cfcd371658a82359970274ada415ede14cb2bd903efe3b8536b46db0d"
+  },
+  "source_digest": "759daf0cfcd371658a82359970274ada415ede14cb2bd903efe3b8536b46db0d",
+  "sources": {
+    "README.md": {
+      "sha256": "759daf0cfcd371658a82359970274ada415ede14cb2bd903efe3b8536b46db0d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef erdosGrahamFoldSumset (k : ℕ) (a : ℕ → ℕ) : Set ℕ :=\n  {n | ∃ indices : Fin k → ℕ, n = ∑ j, a (indices j)}\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k →\n    ∀ b : ℕ → ℕ, 5 ≤ b 0 → (∀ i : ℕ, 2 * b i ≤ b (i + 1)) →\n      ∃ a : ℕ → ℕ, 0 < a 0 ∧\n        (∀ i : ℕ, a i + 2 ≤ a (i + 1) ∧ a (i + 1) ≤ a i + 3) ∧\n        Disjoint (erdosGrahamFoldSumset k a) (Set.range b)\n",
+    "state": "preparing",
+    "target_digest": "51a0031faaadec0f51c69a0aca262d1dded1b31f77b74723a1a4221bfce97eaf"
+  },
+  "target_id": "proposition"
+}
