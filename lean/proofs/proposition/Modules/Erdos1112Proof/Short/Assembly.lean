@@ -100,7 +100,9 @@ theorem normalized_cases {k : ℕ} (hk : 3 ≤ k)
   have hδG : δ ∈ G := by simp [hshape]
   have hδpos : 0 < δ := (hGpos δ hδG).1
   have hδk : δ < k := lt_of_le_of_ne (hGpos δ hδG).2 hδne
-  have hco : Nat.Coprime δ k := by simpa [hshape] using hGgcd
+  have hco : Nat.Coprime δ k := by
+    change Nat.gcd δ k = 1
+    simpa [hshape, gcd_eq_nat_gcd] using hGgcd
   have hb := binary_dichotomy hk hP0 hmono hδpos hδk hco
     (fun n => by simpa [hshape] using hGgap n) (hrec δ hδG)
   rcases hb with hgrowth | hcover
