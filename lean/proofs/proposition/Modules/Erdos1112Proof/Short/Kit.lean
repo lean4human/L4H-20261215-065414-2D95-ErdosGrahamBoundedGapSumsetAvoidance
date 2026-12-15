@@ -61,9 +61,9 @@ lemma sum_update_add {k : ℕ} (H : Fin k → ℕ → ℕ) (f : Fin k → ℕ)
     fun j => Function.apply_update (fun i v => H i v) f j₀ c j
   rw [Finset.sum_congr rfl fun j _ => h1 j,
     Finset.sum_update_of_mem (Finset.mem_univ j₀),
-    Finset.sum_eq_sum_diff_singleton_add (Finset.mem_univ j₀)
+    Finset.sum_eq_sum_sdiff_singleton_add (Finset.mem_univ j₀)
       (fun j => H j (f j))]
-  omega
+  exact Nat.add_assoc _ _ _
 
 /-! ### The AP covering constructor -/
 

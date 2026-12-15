@@ -151,14 +151,12 @@ theorem twoFoldLowerDensity_eq_liminf_along_mul (A B : Set ℕ) {g : ℕ} (hg : 
   have hkey := liminf_div_eq_liminf_along_mul (fun n => posCount A n + posCount B n) (C := 2) hg
     (fun x y h => Nat.add_le_add (posCount_mono_arg A h) (posCount_mono_arg B h))
     (fun {x y} h => by
-      dsimp only
       have h1 := posCount_window_le A h
       have h2 := posCount_window_le B h
       have h3 : posCount A x ≤ posCount A y := posCount_mono_arg A h
       have h4 : posCount B x ≤ posCount B y := posCount_mono_arg B h
       omega)
     (fun n => by
-      dsimp only
       have h1 := posCount_le_self A n
       have h2 := posCount_le_self B n
       omega)

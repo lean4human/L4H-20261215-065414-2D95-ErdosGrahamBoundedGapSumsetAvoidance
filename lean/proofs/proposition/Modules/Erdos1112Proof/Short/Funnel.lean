@@ -168,7 +168,7 @@ private lemma funnel_pair {M a b : ℕ}
   have hgcdab : Nat.Coprime (Nat.gcd a b) M := by
     have h1 := coprime_gcd_erase_self hgcd hMG
     rw [hHeq] at h1
-    simpa [Finset.gcd_insert, Finset.gcd_singleton] using h1
+    simpa [Finset.gcd_insert, Finset.gcd_singleton, gcd_eq_nat_gcd] using h1
   by_cases hcoab : Nat.Coprime a b
   · -- gcd(a,b) = 1
     by_cases hb2 : 2 * b ≤ M
